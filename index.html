@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uphold</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f2fa;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Gradient border for source card: green on bottom-left corner */
+    .source-card {
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(white, white),
+        linear-gradient(135deg, transparent 55%, #49cc68 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+
+    /* Gradient border for destination card: green on top-right corner */
+    .destination-card {
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(white, white),
+        linear-gradient(315deg, transparent 55%, #49cc68 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="position: relative; width: 1440px; height: 820px; background: #f0f2fa;">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- LEFT SIDEBAR                                    -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div style="position: absolute; top: 0; left: 0; width: 64px; height: 820px; background: white; display: flex; flex-direction: column; align-items: center;">
+      <!-- Uphold Logo -->
+      <div style="height: 65px; display: flex; align-items: center; justify-content: center; padding-top: 16px;">
+        <img src="https://www.figma.com/api/mcp/asset/801bff77-5e57-4b02-8825-ea203d2847b7"
+             alt="Uphold" style="width: 23.7px; height: 33px; object-fit: contain;" />
+      </div>
+      <!-- Nav Icons -->
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 20px;">
+        <!-- Portfolio (active) -->
+        <div style="width: 32px; height: 32px;">
+          <img src="https://www.figma.com/api/mcp/asset/18440859-aa55-446c-a87b-3e76df63512e"
+               alt="Portfolio" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <!-- Activity -->
+        <div style="width: 32px; height: 32px;">
+          <img src="https://www.figma.com/api/mcp/asset/a037a6b8-4d6c-41f9-bf84-34e32fa30747"
+               alt="Activity" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <!-- Markets -->
+        <div style="width: 32px; height: 32px;">
+          <img src="https://www.figma.com/api/mcp/asset/a8bcd3be-38a4-4465-978b-8950afa76b16"
+               alt="Markets" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <!-- Integrations -->
+        <div style="width: 32px; height: 32px;">
+          <img src="https://www.figma.com/api/mcp/asset/b209e957-178e-418e-80f9-52fbfcb9ba78"
+               alt="Integrations" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <!-- More -->
+        <div style="width: 32px; height: 32px;">
+          <img src="https://www.figma.com/api/mcp/asset/cea2f35e-8e7d-4f87-ba81-34cdf8922678"
+               alt="More" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- LEFT CARD: STAKING MODAL                       -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div style="position: absolute; left: 96px; top: 33px; width: 416px; height: 755px; background: white; border-radius: 8px; overflow: hidden;">
+
+      <!-- Navigation bar: close button -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; height: 88px; display: flex; align-items: center; padding: 24px 16px;">
+        <button style="width: 40px; height: 40px; border-radius: 1000px; border: none; cursor: pointer; background: rgba(165,176,207,0.16); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <img src="https://www.figma.com/api/mcp/asset/9e0213e0-9334-4bb6-af4d-6cb3632d3a92"
+               alt="Close" style="width: 20px; height: 20px; object-fit: contain;" />
+        </button>
+      </div>
+
+      <!-- Empty state content -->
+      <div style="position: absolute; top: 96px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; padding: 0 16px;">
+        <!-- Illustration -->
+        <div style="width: 100%; height: 200px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="https://www.figma.com/api/mcp/asset/04c8686f-04c3-4bd2-9399-2827520921ce"
+               alt="Staking illustration"
+               style="position: absolute; width: 533px; height: 284px; object-fit: cover; object-position: center; left: 50%; transform: translateX(-50%);" />
+        </div>
+        <!-- Text -->
+        <div style="display: flex; flex-direction: column; gap: 8px; text-align: center; margin-top: 24px;">
+          <h2 style="margin: 0; font-weight: 700; font-size: 24px; line-height: 32px; letter-spacing: -0.2px; color: #1d2738;">
+            Staking is here
+          </h2>
+          <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: #35415f;">
+            You can access our staking feature from the "More" section in the menu bar. Start staking now and earn rewards with your crypto.
+          </p>
+        </div>
+      </div>
+
+      <!-- Go to staking button -->
+      <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 16px;">
+        <button style="width: 100%; height: 48px; border-radius: 9999px; border: none; cursor: pointer; background: #49cc68; color: white; font-weight: 600; font-size: 16px; line-height: 24px; font-family: inherit;">
+          Go to staking
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- MIDDLE CARD: PORTFOLIO                         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div style="position: absolute; left: 544px; top: 32px; width: 416px; height: 756px; background: white; border-radius: 8px; overflow: hidden;">
+
+      <!-- Total Balance + Chart -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; height: 292px;">
+        <!-- Label -->
+        <p style="position: absolute; top: 24px; left: 24px; margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #68778d;">
+          Total balance
+        </p>
+        <!-- Amount -->
+        <div style="position: absolute; top: 44px; left: 24px; display: flex; align-items: flex-end; gap: 4px;">
+          <div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-bottom: 2px; padding-top: 6px;">
+            <span style="font-weight: 600; font-size: 16px; line-height: 24px; color: #3c4a5b;">$</span>
+          </div>
+          <span style="font-weight: 600; font-size: 24px; line-height: 32px; letter-spacing: -0.2px; color: #3c4a5b;">18.86</span>
+        </div>
+        <!-- Chart image -->
+        <div style="position: absolute; top: 100px; left: 0; right: 0; height: 120px; overflow: hidden;">
+          <img src="https://www.figma.com/api/mcp/asset/e6cac22d-7393-4857-b166-d8668950bb4b"
+               alt="Portfolio chart"
+               style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <!-- Time period filter -->
+        <div style="position: absolute; top: 244px; left: 0; right: 0; display: flex; align-items: center; justify-content: center;">
+          <div style="padding: 4px 16px; border-radius: 16px; cursor: pointer;">
+            <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d; text-transform: uppercase;">1H</span>
+          </div>
+          <div style="padding: 4px 16px; border-radius: 16px; cursor: pointer;">
+            <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d; text-transform: uppercase;">1D</span>
+          </div>
+          <div style="padding: 4px 16px; border-radius: 16px; cursor: pointer;">
+            <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d; text-transform: uppercase;">1W</span>
+          </div>
+          <div style="padding: 4px 16px; border-radius: 16px; cursor: pointer; background: rgba(73,204,104,0.16);">
+            <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #49cc68; text-transform: uppercase;">1M</span>
+          </div>
+          <div style="padding: 4px 16px; border-radius: 16px; cursor: pointer;">
+            <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d; text-transform: uppercase;">1Y</span>
+          </div>
+          <div style="padding: 4px 16px; border-radius: 16px; cursor: pointer;">
+            <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d; text-transform: uppercase;">ALL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio list -->
+      <div style="position: absolute; top: 292px; left: 0; right: 0; display: flex; flex-direction: column;">
+
+        <!-- Portfolio header -->
+        <div style="display: flex; align-items: center; gap: 16px; padding: 24px 24px 8px;">
+          <div style="flex: 1; display: flex; flex-direction: column;">
+            <span style="font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b;">Portfolio</span>
+            <span style="font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">Sorted by: Balance</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; padding: 6px;">
+            <div style="background: #e4eaf2; border-radius: 28px; padding: 4px; display: flex; align-items: center; justify-content: center;">
+              <img src="https://www.figma.com/api/mcp/asset/9fb182e6-e038-436e-8257-1d55a72e73db"
+                   alt="Filter" style="width: 16px; height: 16px; object-fit: contain;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Cryptocurrencies -->
+        <div style="padding: 16px 24px 4px;">
+          <span style="font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #68778d;">Cryptocurrencies</span>
+        </div>
+
+        <!-- Bitcoin row -->
+        <div style="display: flex; align-items: center; padding: 0 24px; height: 52px;">
+          <div style="width: 40px; height: 38px; flex-shrink: 0; position: relative; margin-right: 8px;">
+            <img src="https://www.figma.com/api/mcp/asset/1eade3cc-302c-4dc7-8de1-b94b3768482b"
+                 alt="BTC" style="width: 32px; height: 32px; position: absolute; top: 3px; left: 0;" />
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b; white-space: nowrap;">Bitcoin account</span>
+            <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+              <span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">$ 63,496.58</span>
+              <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #49cc68;">+2.76%</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; white-space: nowrap;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b;">$ 79,581.06</span>
+            <span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">1.25143 BTC</span>
+          </div>
+        </div>
+
+        <!-- ADA row -->
+        <div style="display: flex; align-items: center; padding: 0 24px; height: 52px;">
+          <div style="width: 40px; height: 38px; flex-shrink: 0; position: relative; margin-right: 8px;">
+            <img src="https://www.figma.com/api/mcp/asset/255b50cc-ce94-4d2f-808e-f9ca2c1a80ce"
+                 alt="ADA" style="width: 32px; height: 32px; position: absolute; top: 3px; left: 0;" />
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b; white-space: nowrap;">ADA account</span>
+            <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+              <span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">$ 2.02571</span>
+              <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #ff673d;">-0.65%</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; white-space: nowrap;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b;">$ 147.72</span>
+            <span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">72.86430 ADA</span>
+          </div>
+        </div>
+
+        <!-- XRP row -->
+        <div style="display: flex; align-items: center; padding: 0 24px; height: 52px;">
+          <div style="width: 40px; height: 38px; flex-shrink: 0; position: relative; margin-right: 8px;">
+            <img src="https://www.figma.com/api/mcp/asset/00c3b8ad-603c-4865-ae55-d72c4b2e8e59"
+                 alt="XRP" style="width: 32px; height: 32px; position: absolute; top: 3px; left: 0;" />
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; min-width: 0;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b; white-space: nowrap;">XRP account 5</span>
+            <div style="display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+              <span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">$ 1.17266</span>
+              <span style="font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #49cc68;">+0.02%</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; white-space: nowrap;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b;">$ 59.33</span>
+            <span style="font-size: 12px; line-height: 16px; letter-spacing: 0.4px; color: #68778d;">50.59192 XRP</span>
+          </div>
+        </div>
+
+        <!-- Section: National currencies -->
+        <div style="padding: 16px 24px 4px;">
+          <span style="font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #68778d;">National currencies</span>
+        </div>
+
+        <!-- USD row -->
+        <div style="display: flex; align-items: center; padding: 0 24px; height: 52px;">
+          <div style="width: 40px; height: 38px; flex-shrink: 0; position: relative; margin-right: 8px;">
+            <img src="https://www.figma.com/api/mcp/asset/8ea1be15-a786-48fd-98d5-8e3766731cf0"
+                 alt="USD" style="width: 32px; height: 32px; position: absolute; top: 3px; left: 0;" />
+            <img src="https://www.figma.com/api/mcp/asset/0db4b851-9550-4302-b851-698a8fda7d8c"
+                 alt="" style="width: 32px; height: 32px; position: absolute; top: 3px; left: 0;" />
+          </div>
+          <div style="flex: 1;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b;">USD account</span>
+          </div>
+          <div style="flex-shrink: 0;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #3c4a5b;">$ 3,000.00</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- RIGHT CARD: ANYTHING TO ANYTHING               -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div style="position: absolute; left: 992px; top: 32px; width: 416px; height: 756px; background: white; border-radius: 8px; overflow: hidden;">
+
+      <!-- Header: title + segmented tabs -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 24px 8px; display: flex; flex-direction: column;">
+        <!-- Title -->
+        <div style="height: 48px; display: flex; align-items: center; justify-content: center; padding-bottom: 8px;">
+          <span style="font-weight: 700; font-size: 16px; line-height: 24px; color: #1d2738; text-align: center;">
+            Anything to anything
+          </span>
+        </div>
+        <!-- Segmented control -->
+        <div style="padding: 8px 0;">
+          <div style="background: #e1e3ef; border-radius: 999px; display: flex; align-items: center; padding: 2px;">
+            <div style="flex: 1; height: 32px; border-radius: 999px; background: #49cc68; display: flex; align-items: center; justify-content: center; padding: 4px 8px; cursor: pointer;">
+              <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: white; text-align: center;">Transact</span>
+            </div>
+            <div style="flex: 1; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 4px 8px; cursor: pointer;">
+              <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: #35415f; text-align: center;">Limit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body: starts at top=164px -->
+      <div style="position: absolute; top: 164px; left: 24px; width: 368px; display: flex; flex-direction: column; gap: 16px; align-items: center;">
+
+        <!-- Source + Destination selectors -->
+        <div style="display: flex; gap: 16px; width: 100%;">
+          <!-- Source -->
+          <div class="source-card" style="flex: 1; height: 80px; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 4px 8px rgba(132,148,165,0.2); cursor: pointer;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: #697baa;">Select</span>
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: #697baa;">source</span>
+          </div>
+          <!-- Destination -->
+          <div class="destination-card" style="flex: 1; height: 80px; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 4px 8px rgba(132,148,165,0.2); cursor: pointer;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: #697baa;">Select</span>
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: #697baa;">destination</span>
+          </div>
+        </div>
+
+        <!-- Amount input -->
+        <div style="display: flex; flex-direction: column; align-items: center; width: 100%; padding: 16px 0; position: relative;">
+          <!-- $ 0 display -->
+          <div style="display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 100%;">
+            <div style="height: 40px; display: flex; align-items: center; padding-bottom: 2px;">
+              <span style="font-weight: 600; font-size: 20px; line-height: 28px; color: #1d2738;">$</span>
+            </div>
+            <div style="height: 56px; display: flex; align-items: center; justify-content: center;">
+              <span style="font-weight: 600; font-size: 56px; line-height: 56px; color: #1d2738; letter-spacing: -0.4px;">0</span>
+            </div>
+          </div>
+          <!-- Swap button -->
+          <div style="position: absolute; right: 0; top: 28px; width: 32px; height: 32px; border-radius: 9999px; background: #e1e3ef; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden;">
+            <img src="https://www.figma.com/api/mcp/asset/8e793256-d417-4b17-a4ff-043db9071ffa"
+                 alt="Swap" style="width: 16px; height: 16px; object-fit: contain;" />
+          </div>
+          <!-- Enter amount label -->
+          <div style="height: 20px; display: flex; align-items: center; width: 100%; margin-top: 2px;">
+            <span style="flex: 1; font-size: 14px; line-height: 20px; color: #697baa; text-align: center;">Enter amount</span>
+          </div>
+        </div>
+
+        <!-- Option cards -->
+        <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+
+          <!-- Repeat transaction -->
+          <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 8px rgba(132,148,165,0.2); width: 100%; cursor: pointer;">
+            <div style="display: flex; gap: 16px; align-items: center;">
+              <img src="https://www.figma.com/api/mcp/asset/f39a3350-0a8e-46fa-a327-911b69aef275"
+                   alt="Repeat" style="width: 24px; height: 24px; flex-shrink: 0; object-fit: contain;" />
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #1d2738;">Repeat transaction</span>
+                <span style="font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #697baa;">Not set</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Take Profit + Trailing Stop -->
+          <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 8px rgba(132,148,165,0.2); width: 100%; cursor: pointer;">
+            <div style="display: flex; gap: 16px; align-items: center;">
+              <!-- Take Profit -->
+              <div style="flex: 1; display: flex; gap: 16px; align-items: center; min-width: 0;">
+                <img src="https://www.figma.com/api/mcp/asset/6e4c63ae-5044-4bf2-ae8b-55e585470f8d"
+                     alt="Take Profit" style="width: 24px; height: 24px; flex-shrink: 0; object-fit: contain;" />
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+                  <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #1d2738;">Take Profit</span>
+                  <span style="font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #697baa;">Not set</span>
+                </div>
+              </div>
+              <!-- Divider -->
+              <div style="width: 1px; height: 44px; flex-shrink: 0; background: linear-gradient(to bottom, rgba(53,65,95,0.8) 0%, rgba(53,65,95,0.1) 100%);"></div>
+              <!-- Trailing Stop -->
+              <div style="flex: 1; display: flex; gap: 16px; align-items: center; min-width: 0;">
+                <img src="https://www.figma.com/api/mcp/asset/01dffd41-8a89-4d94-b625-a83defdfdaf4"
+                     alt="Trailing Stop" style="width: 24px; height: 24px; flex-shrink: 0; object-fit: contain;" />
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+                  <span style="font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #1d2738;">Trailing Stop</span>
+                  <span style="font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: #697baa;">Not set</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Preview button -->
+      <div style="position: absolute; bottom: 24px; left: 24px; right: 24px; height: 48px; background: #49cc68; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+        <span style="font-weight: 600; font-size: 16px; line-height: 24px; color: white; text-align: center;">Preview</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
